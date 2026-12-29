@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pahadi Aangan — Boutique Mountain Homestay | Una, Himachal Pradesh</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              DEFAULT: '#1B3B2B',
+              light: '#26523C',
+              dark: '#12281D',
+            },
+            cedar: {
+              DEFAULT: '#C27A48',
+              light: '#D48E5E',
+              dark: '#A36133',
+            },
+            cream: {
+              DEFAULT: '#F9F6F0',
+              warm: '#F2ECE1',
+            },
+            charcoal: '#1E2421',
+            gold: '#D4A373',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 14px 40px -12px rgba(27, 59, 43, 0.14)',
+            elevated: '0 24px 60px -16px rgba(18, 40, 29, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --pine: #1B3B2B;
+      --cedar: #C27A48;
+      --cream: #F9F6F0;
+      --charcoal: #1E2421;
+      --gold: #D4A373;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle Page Loader */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: #12281D;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #page-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-ring {
+      width: 52px;
+      height: 52px;
+      border: 2px solid rgba(212, 163, 115, 0.25);
+      border-top-color: #D4A373;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Animated Nav Underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: #D4A373;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Navbar Scrolled State */
+    .navbar-scrolled {
+      background: rgba(18, 40, 29, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      padding-top: 0.75rem !important;
+      padding-bottom: 0.75rem !important;
+    }
+
+    /* Hero Parallax & Atmospheric Mist */
+    .hero-bg {
+      position: absolute;
+      inset: -8% 0;
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+      transform: translate3d(0, 0, 0) scale(1.06);
+    }
+
+    .mist-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .mist-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(60px);
+      opacity: 0.22;
+      background: radial-gradient(circle, rgba(249, 246, 240, 0.75) 0%, rgba(249, 246, 240, 0) 70%);
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    .mist-1 {
+      width: 60vw;
+      height: 36vh;
+      bottom: 8%;
+      left: -15%;
+      animation-duration: 28s;
+    }
+    .mist-2 {
+      width: 50vw;
+      height: 30vh;
+      bottom: 18%;
+      right: -12%;
+      animation-duration: 22s;
+      animation-direction: alternate-reverse;
+    }
+    .mist-3 {
+      width: 45vw;
+      height: 24vh;
+      top: 22%;
+      left: 20%;
+      opacity: 0.12;
+      animation-duration: 32s;
+    }
+    @keyframes drift {
+      0% { transform: translateX(0) translateY(0); }
+      100% { transform: translateX(6vw) translateY(-18px); }
+    }
+
+    /* Hero Staggered Entrance */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.2s; }
+    .hero-delay-2 { animation-delay: 0.42s; }
+    .hero-delay-3 { animation-delay: 0.64s; }
+    .hero-delay-4 { animation-delay: 0.86s; }
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Indicator Bounce */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Pulse Dot for Location Badge */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.35; }
+    }
+    .pulse-dot {
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    /* Scroll-Triggered Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.reveal-left {
+      transform: translateX(-28px);
+    }
+    .reveal.reveal-right {
+      transform: translateX(28px);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* Floating Label Form */
+    .floating-group {
+      position: relative;
+    }
+    .floating-input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(27, 59, 43, 0.16);
+      border-radius: 0.875rem;
+      padding: 1.25rem 1rem 0.5rem 1rem;
+      font-size: 0.95rem;
+      color: #1E2421;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .floating-input:focus {
+      border-color: #C27A48;
+      box-shadow: 0 0 0 4px rgba(194, 122, 72, 0.14);
+    }
+    .floating-label {
+      position: absolute;
+      left: 1rem;
+      top: 0.95rem;
+      font-size: 0.92rem;
+      color: #6B726E;
+      pointer-events: none;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left top;
+    }
+    .floating-input:focus ~ .floating-label,
+    .floating-input:not(:placeholder-shown) ~ .floating-label,
+    .floating-input.has-value ~ .floating-label {
+      top: 0.38rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #C27A48;
+    }
+    .floating-input.input-error {
+      border-color: #B91C1C;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+    }
+    .highlight-prefill {
+      animation: prefillGlow 1.6s ease;
+    }
+    @keyframes prefillGlow {
+      0% { box-shadow: 0 0 0 0 rgba(194, 122, 72, 0.45); background-color: #FFF6EE; }
+      100% { box-shadow: 0 0 0 10px rgba(194, 122, 72, 0); background-color: #FFFFFF; }
+    }
+
+    /* Smooth Modal Transition */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-panel {
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .hero-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .mist-blob {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cedar selection:text-white">
+
+  <!-- Subtle Page Loader -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4">
+      <div class="loader-ring"></div>
+      <p class="font-serif text-lg tracking-widest text-gold uppercase">Pahadi Aangan</p>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group" aria-label="Pahadi Aangan Home">
+        <span class="w-10 h-10 rounded-full border border-gold/60 bg-pine-dark/60 backdrop-blur-sm flex items-center justify-center text-gold transition-transform duration-300 group-hover:scale-105">
+          <i class="fa-solid fa-mountain-sun text-base"></i>
+        </span>
+        <div>
+          <span class="block font-serif text-xl font-semibold text-white tracking-wide leading-tight">Pahadi Aangan</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-gold/90">Home in the Shivalik Hills</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-cream/90" aria-label="Primary Navigation">
+        <a href="#story-journey" class="nav-link hover:text-gold transition-colors">Guest Story</a>
+        <a href="#rooms" class="nav-link hover:text-gold transition-colors">Rooms &amp; Rates</a>
+        <a href="#menu" class="nav-link hover:text-gold transition-colors">Menu</a>
+        <a href="#family" class="nav-link hover:text-gold transition-colors">The Family</a>
+        <a href="#location" class="nav-link hover:text-gold transition-colors">Map</a>
+        <a href="#explore" class="nav-link hover:text-gold transition-colors">Explore Una</a>
+        <a href="#contact" class="ml-1 px-5 py-2.5 rounded-full bg-cedar hover:bg-cedar-light text-white font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-black/20">
+          Plan Your Stay
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden w-11 h-11 rounded-full border border-white/25 bg-pine-dark/50 backdrop-blur-sm text-white flex items-center justify-center transition hover:border-gold" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 opacity-0 transition-all duration-500 ease-out">
+      <nav class="mt-4 rounded-2xl bg-pine-dark/95 backdrop-blur-md border border-gold/20 p-5 flex flex-col gap-3 shadow-2xl" aria-label="Mobile Navigation">
+        <a href="#story-journey" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">Guest Story</a>
+        <a href="#rooms" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">Rooms &amp; Rates</a>
+        <a href="#menu" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">Himachali Menu</a>
+        <a href="#family" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">The Family</a>
+        <a href="#location" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">Location &amp; Map</a>
+        <a href="#explore" class="mobile-nav-link px-3 py-2.5 rounded-xl text-cream hover:bg-white/10 transition">Explore Una</a>
+        <a href="#contact" class="mobile-nav-link mt-2 text-center px-5 py-3 rounded-full bg-cedar text-white font-semibold hover:bg-cedar-light transition">
+          Plan Your Stay
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Animated Hero Section -->
+  <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-pine-dark">
+    <!-- Parallax Mountain Background -->
+    <div
+      id="hero-parallax"
+      class="hero-bg"
+      style="background-image: url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2000&q=85');"
+      role="img"
+      aria-label="Traditional Himachali mountain valley with cultural charm"
+    ></div>
+
+    <!-- Atmospheric Floating Mist -->
+    <div class="mist-layer" aria-hidden="true">
+      <div class="mist-blob mist-1"></div>
+      <div class="mist-blob mist-2"></div>
+      <div class="mist-blob mist-3"></div>
+    </div>
+
+    <!-- Cinematic Dark Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-pine-dark/75 via-pine-dark/45 to-pine-dark/88" aria-hidden="true"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-28 pb-36 text-center">
+      <!-- Animated Location Indicator -->
+      <div class="hero-reveal hero-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-cream text-xs sm:text-sm tracking-wide mb-7">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-gold"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+        </span>
+        <i class="fa-solid fa-location-dot text-gold text-xs"></i>
+        <span>Una, Himachal Pradesh</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="hero-reveal hero-delay-2 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.12] tracking-tight drop-shadow-sm">
+        Find Your Peace in the <span class="italic text-gold">Mountains.</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-reveal hero-delay-3 mt-6 text-base sm:text-lg md:text-xl text-cream/90 max-w-2xl mx-auto font-light leading-relaxed">
+        A warm boutique mountain homestay nestled in the serene Shivalik foothills of Una — where morning mist, home-cooked Himachali flavours, and unhurried silence welcome you home.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-reveal hero-delay-4 mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#rooms" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cedar hover:bg-cedar-light text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/25 flex items-center justify-center gap-2.5">
+          <span>Explore Our Rooms</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/35 text-white font-medium text-sm tracking-wide transition-all duration-300 hover:-translate-y-1">
+          Enquire About Dates
+        </a>
+      </div>
+
+      <!-- Interactive Himachali Culture & Mountain Dashboard -->
+      <div class="hero-reveal hero-delay-4 mt-10 max-w-4xl mx-auto">
+        <div class="bg-pine-dark/70 backdrop-blur-xl border border-gold/30 rounded-3xl p-4 sm:p-5 shadow-2xl text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold flex items-center gap-2">
+              <i class="fa-solid fa-compass"></i> Himachali Culture Dashboard
+            </span>
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Switch hero backdrop">
+              <button type="button" data-hero-scene="mountains" class="hero-scene-btn active px-3 py-1 rounded-full text-[11px] font-semibold bg-gold text-pine-dark transition">
+                Mountains
+              </button>
+              <button type="button" data-hero-scene="people" class="hero-scene-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-cream hover:bg-white/20 transition">
+                Himachali People
+              </button>
+              <button type="button" data-hero-scene="temple" class="hero-scene-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-cream hover:bg-white/20 transition">
+                Heritage &amp; Temple
+              </button>
+              <button type="button" data-hero-scene="dham" class="hero-scene-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-cream hover:bg-white/20 transition">
+                Culture &amp; Dham
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <div class="sm:col-span-2">
+              <p id="hero-scene-title" class="font-serif text-lg sm:text-xl font-semibold text-white">Shivalik Peaks &amp; Peaceful Valleys</p>
+              <p id="hero-scene-desc" class="text-xs text-cream/80 mt-0.5 leading-relaxed">
+                Tap the tabs above to preview traditional Himachali people, hill heritage, and festive culture right on the opening screen.
+              </p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-gold border border-gold/25">
+                <i class="fa-solid fa-sun text-[10px]"></i> 22°C Foothill Breeze
+              </span>
+              <span class="text-[10px] text-cream/60 uppercase tracking-wider">Una • Himachal Pradesh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Down Indicator -->
+    <a href="#stay-planner" aria-label="Scroll down to Stay Planner" class="absolute bottom-24 sm:bottom-20 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-cream/75 hover:text-gold transition-colors animate-gentle-bounce">
+      <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+      <i class="fa-solid fa-chevron-down text-sm"></i>
+    </a>
+  </section>
+
+  <!-- 2. Interactive Stay Planner (Glassmorphic Widget overlapping hero) -->
+  <section id="stay-planner" class="relative z-20 px-4 sm:px-8 -mt-16 sm:-mt-20">
+    <div class="max-w-5xl mx-auto">
+      <form id="planner-form" class="bg-cream/95 backdrop-blur-xl rounded-3xl p-5 sm:p-7 shadow-elevated border border-pine/10" novalidate>
+        <div class="flex flex-col md:flex-row md:items-end gap-4">
+          <!-- Check-in -->
+          <div class="flex-1">
+            <label for="planner-checkin" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-pine mb-2">
+              <i class="fa-regular fa-calendar text-cedar mr-1.5"></i>Check-in Date
+            </label>
+            <input type="date" id="planner-checkin" class="w-full rounded-xl border border-pine/15 bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-cedar focus:ring-2 focus:ring-cedar/20 transition" required />
+          </div>
+
+          <!-- Check-out -->
+          <div class="flex-1">
+            <label for="planner-checkout" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-pine mb-2">
+              <i class="fa-regular fa-calendar-check text-cedar mr-1.5"></i>Check-out Date
+            </label>
+            <input type="date" id="planner-checkout" class="w-full rounded-xl border border-pine/15 bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-cedar focus:ring-2 focus:ring-cedar/20 transition" required />
+          </div>
+
+          <!-- Guests -->
+          <div class="md:w-44">
+            <label for="planner-guests" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-pine mb-2">
+              <i class="fa-solid fa-user-group text-cedar mr-1.5"></i>Guests
+            </label>
+            <select id="planner-guests" class="w-full rounded-xl border border-pine/15 bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-cedar focus:ring-2 focus:ring-cedar/20 transition">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">7–8 Guests</option>
+              <option value="10">10+ Guests</option>
+            </select>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="md:w-auto px-7 py-3.5 rounded-xl bg-pine hover:bg-pine-light text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-pine/20 flex items-center justify-center gap-2 whitespace-nowrap">
+            <span>Plan My Stay</span>
+            <i class="fa-solid fa-compass text-gold"></i>
+          </button>
+        </div>
+
+        <!-- Validation Error / Helper Text -->
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p id="planner-error" class="text-xs font-medium text-red-700 hidden" role="alert"></p>
+          <p class="text-[11px] text-charcoal/65 sm:ml-auto">
+            <i class="fa-solid fa-circle-info text-cedar mr-1"></i>
+            Enquiry-only planner. Prefills our contact form without claiming live room availability.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. About / Story & Animated Highlight Stats -->
+  <section id="about" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Image Composition -->
+      <div class="lg:col-span-6 reveal reveal-left">
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-elevated group">
+            <img
+              src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1200&q=80"
+              alt="Warm timber cottage of Pahadi Aangan surrounded by lush hills"
+              class="w-full h-[380px] sm:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+          <!-- Floating Accent Card -->
+          <div class="absolute -bottom-6 -right-4 sm:right-6 bg-pine text-cream rounded-2xl p-5 shadow-xl max-w-[230px] border border-gold/25">
+            <p class="font-serif text-gold text-2xl font-semibold">Shivalik Hills</p>
+            <p class="text-xs text-cream/80 mt-1 leading-relaxed">Quiet courtyard mornings, pine breeze, and warm Himachali hospitality.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Copy & Animated Counters -->
+      <div class="lg:col-span-6 reveal reveal-right">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-3">Our Story</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine leading-tight">
+          A Courtyard Built for Slow Mountain Living.
+        </h2>
+        <p class="mt-5 text-charcoal/80 leading-relaxed text-base">
+          Tucked along the peaceful foothills of Una, Himachal Pradesh, <strong>Pahadi Aangan</strong> blends traditional timber warmth with understated boutique comfort. Designed for families, solo seekers, and couples craving stillness, our homestay invites you to wake up to birdsong, sip masala chai under open skies, and explore the sacred and scenic treasures of Una at your own pace.
+        </p>
+
+        <!-- Highlight Counters -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-pine/10">
+          <div class="text-center sm:text-left">
+            <p class="font-serif text-3xl font-bold text-pine"><span class="counter" data-target="3">0</span></p>
+            <p class="text-xs text-charcoal/70 mt-1 font-medium">Signature Rooms</p>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="font-serif text-3xl font-bold text-pine"><span class="counter" data-target="369">0</span><span class="text-lg text-cedar">m+</span></p>
+            <p class="text-xs text-charcoal/70 mt-1 font-medium">Foothill Altitude</p>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="font-serif text-3xl font-bold text-pine"><span class="counter" data-target="4">0</span><span class="text-lg text-cedar">+</span></p>
+            <p class="text-xs text-charcoal/70 mt-1 font-medium">Iconic Nearby Sites</p>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="font-serif text-3xl font-bold text-pine"><span class="counter" data-target="100">0</span><span class="text-lg text-cedar">%</span></p>
+            <p class="text-xs text-charcoal/70 mt-1 font-medium">Warm Hospitality</p>
+          </div>
+        </div>
+        <p class="text-[11px] text-charcoal/50 mt-3 italic">*Figures represent homestay highlights and surrounding geographic context.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Why Visit Pahadi Aangan -->
+  <section id="why-visit" class="py-16 bg-white border-y border-pine/10 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-2">Why Visit</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pine">Why Guests Choose Pahadi Aangan</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-cream border border-pine/10 hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+          <div class="w-11 h-11 rounded-xl bg-pine text-gold flex items-center justify-center mb-4">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-pine">Unspoilt Quiet</h3>
+          <p class="mt-2 text-xs text-charcoal/75 leading-relaxed">Away from crowded tourist hubs, surrounded by birdsong, pine breeze, and wide Shivalik skies.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-cream border border-pine/10 hover:shadow-soft transition-all duration-300 hover:-translate-y-1" style="transition-delay: 80ms;">
+          <div class="w-11 h-11 rounded-xl bg-pine text-gold flex items-center justify-center mb-4">
+            <i class="fa-solid fa-bowl-food"></i>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-pine">Home-Cooked Food</h3>
+          <p class="mt-2 text-xs text-charcoal/75 leading-relaxed">Freshly prepared Himachali Dham, Siddu, parathas, and masala chai made in our family kitchen.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-cream border border-pine/10 hover:shadow-soft transition-all duration-300 hover:-translate-y-1" style="transition-delay: 160ms;">
+          <div class="w-11 h-11 rounded-xl bg-pine text-gold flex items-center justify-center mb-4">
+            <i class="fa-solid fa-route"></i>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-pine">Gateway to Una</h3>
+          <p class="mt-2 text-xs text-charcoal/75 leading-relaxed">Easy day trips to Chintpurni Temple, Dera Baba Barbhag Singh, and Gobind Sagar Lake.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-cream border border-pine/10 hover:shadow-soft transition-all duration-300 hover:-translate-y-1" style="transition-delay: 240ms;">
+          <div class="w-11 h-11 rounded-xl bg-pine text-gold flex items-center justify-center mb-4">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-pine">Hosted Like Family</h3>
+          <p class="mt-2 text-xs text-charcoal/75 leading-relaxed">Genuine warmth, local travel tips, and unhurried conversations that make you feel truly at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Animated Guest Story ("A Day at Pahadi Aangan") -->
+  <section id="story-journey" class="py-20 sm:py-28 bg-pine text-cream px-4 sm:px-8 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-gold mb-3">Animated Guest Story</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">How Your Stay Unfolds</h2>
+        <p class="mt-4 text-cream/80 text-sm sm:text-base">
+          From the moment you leave the city highway behind to your last cup of morning chai, here is how guests come, unwind, and enjoy Pahadi Aangan.
+        </p>
+      </div>
+
+      <!-- Vertical Animated Timeline -->
+      <div class="relative">
+        <!-- Connecting Line (Desktop) -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-gold/10 via-gold/50 to-gold/10 -translate-x-1/2" aria-hidden="true"></div>
+
+        <div class="space-y-12 md:space-y-16">
+          <!-- Step 1 -->
+          <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:text-right md:pr-10">
+              <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold mb-2">
+                <i class="fa-solid fa-car-side"></i> Chapter 01 • Arrival
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">The Scenic Drive &amp; Warm Welcome</h3>
+              <p class="mt-3 text-sm text-cream/80 leading-relaxed">
+                As the plains fade into winding green hills of Una, you arrive at our wooden gate. Our family greets you with a steaming cup of ginger-cardamom chai and a quiet courtyard to stretch your legs.
+              </p>
+            </div>
+            <div class="md:pl-10">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gold/25 group">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Scenic mountain arrival at Pahadi Aangan" class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:order-2 md:pl-10">
+              <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold mb-2">
+                <i class="fa-solid fa-mug-hot"></i> Chapter 02 • Morning
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Slow Mornings &amp; Mountain Chai</h3>
+              <p class="mt-3 text-sm text-cream/80 leading-relaxed">
+                Wake up naturally to soft sunlight and cool Shivalik air. Step onto your balcony with fresh chai while aloo parathas and homemade pickle are prepared in the kitchen below.
+              </p>
+            </div>
+            <div class="md:order-1 md:pr-10">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gold/25 group">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Peaceful morning view from the room" class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:text-right md:pr-10">
+              <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold mb-2">
+                <i class="fa-solid fa-compass"></i> Chapter 03 • Afternoon
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Explore Temples, Lakes &amp; Trails</h3>
+              <p class="mt-3 text-sm text-cream/80 leading-relaxed">
+                Spend the day seeking blessings at Chintpurni Temple, watching calm reflections at Gobind Sagar Lake, or wandering quiet forest lanes near the homestay at your own pace.
+              </p>
+            </div>
+            <div class="md:pl-10">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gold/25 group">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Gobind Sagar Lake afternoon excursion" class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+            <div class="md:order-2 md:pl-10">
+              <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold mb-2">
+                <i class="fa-solid fa-fire"></i> Chapter 04 • Evening
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Home-Cooked Dinner Under the Stars</h3>
+              <p class="mt-3 text-sm text-cream/80 leading-relaxed">
+                Return as the valley cools down. Gather around for comforting Himachali food, share stories with the family, and fall asleep to the quiet stillness of the hills.
+              </p>
+            </div>
+            <div class="md:order-1 md:pr-10">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border border-gold/25 group">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" alt="Warm Himachali dinner" class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Room Cards -->
+  <section id="rooms" class="py-20 sm:py-24 bg-cream-warm/80 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-3">Stays &amp; Sanctuaries</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine">
+          Rest Easy in Mountain Warmth
+        </h2>
+        <p class="mt-4 text-charcoal/75 text-sm sm:text-base leading-relaxed">
+          Three thoughtfully designed spaces crafted with natural wood, soft textiles, and sunlit views. <span class="italic text-xs">(Indicative sample tariffs shown for preview.)</span>
+        </p>
+      </div>
+
+      <!-- Room Cards Grid -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Room 1: Deodar Suite -->
+        <article class="room-card reveal bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-500 flex flex-col group" style="transition-delay: 0ms;">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
+              alt="Deodar Suite timber interior with warm mountain light"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+            <!-- Hover Overlay Highlight -->
+            <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/85 via-pine-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+              <div class="flex flex-wrap gap-2 text-xs text-cream">
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">King Bed</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Private Balcony</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Up to 3 Guests</span>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-pine/90 text-gold text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+              Signature Suite
+            </span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-pine text-xs font-bold shadow-sm">
+              ₹3,500<span class="font-normal text-[10px] text-charcoal/70">/night*</span>
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-2xl font-semibold text-pine">Deodar Suite</h3>
+              <span class="text-xs font-medium text-cedar bg-cedar/10 px-2.5 py-1 rounded-full whitespace-nowrap">2–3 Guests</span>
+            </div>
+            <p class="mt-3 text-sm text-charcoal/75 leading-relaxed flex-1">
+              Spacious cedar-panelled suite featuring a plush king bed, private sit-out balcony, and calming hillside views.
+            </p>
+            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
+              <button type="button" data-room="deodar" class="open-room-modal text-sm font-semibold text-pine hover:text-cedar transition-colors flex items-center gap-1.5">
+                <span>View Details</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </button>
+              <button type="button" data-enquire-room="Deodar Suite" class="quick-enquire-room px-4 py-2 rounded-full bg-cedar hover:bg-cedar-light text-white text-xs font-semibold transition-all duration-300">
+                Enquire
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room 2: Dhauladhar View Room -->
+        <article class="room-card reveal bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-500 flex flex-col group" style="transition-delay: 120ms;">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
+              alt="Dhauladhar View Room with sunlit windows"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/85 via-pine-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+              <div class="flex flex-wrap gap-2 text-xs text-cream">
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Panoramic Window</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Tea Corner</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Up to 2 Guests</span>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-pine/90 text-gold text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+              Scenic View
+            </span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-pine text-xs font-bold shadow-sm">
+              ₹2,800<span class="font-normal text-[10px] text-charcoal/70">/night*</span>
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-2xl font-semibold text-pine">Dhauladhar View Room</h3>
+              <span class="text-xs font-medium text-cedar bg-cedar/10 px-2.5 py-1 rounded-full whitespace-nowrap">2 Guests</span>
+            </div>
+            <p class="mt-3 text-sm text-charcoal/75 leading-relaxed flex-1">
+              Bright, airy room framed by wide windows catching golden sunrises, distant ridges, and gentle valley breezes.
+            </p>
+            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
+              <button type="button" data-room="dhauladhar" class="open-room-modal text-sm font-semibold text-pine hover:text-cedar transition-colors flex items-center gap-1.5">
+                <span>View Details</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </button>
+              <button type="button" data-enquire-room="Dhauladhar View Room" class="quick-enquire-room px-4 py-2 rounded-full bg-cedar hover:bg-cedar-light text-white text-xs font-semibold transition-all duration-300">
+                Enquire
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room 3: Apple Blossom Cottage -->
+        <article class="room-card reveal bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-500 flex flex-col group" style="transition-delay: 240ms;">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80"
+              alt="Cozy Apple Blossom Cottage nestled among trees"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/85 via-pine-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+              <div class="flex flex-wrap gap-2 text-xs text-cream">
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Family Cottage</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Garden Sit-out</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm">Up to 4 Guests</span>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-pine/90 text-gold text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+              Private Cottage
+            </span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-pine text-xs font-bold shadow-sm">
+              ₹4,500<span class="font-normal text-[10px] text-charcoal/70">/night*</span>
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-2xl font-semibold text-pine">Apple Blossom Cottage</h3>
+              <span class="text-xs font-medium text-cedar bg-cedar/10 px-2.5 py-1 rounded-full whitespace-nowrap">2–4 Guests</span>
+            </div>
+            <p class="mt-3 text-sm text-charcoal/75 leading-relaxed flex-1">
+              An intimate standalone cottage with a cozy lounge nook, handcrafted accents, and direct access to our courtyard garden.
+            </p>
+            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
+              <button type="button" data-room="apple" class="open-room-modal text-sm font-semibold text-pine hover:text-cedar transition-colors flex items-center gap-1.5">
+                <span>View Details</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </button>
+              <button type="button" data-enquire-room="Apple Blossom Cottage" class="quick-enquire-room px-4 py-2 rounded-full bg-cedar hover:bg-cedar-light text-white text-xs font-semibold transition-all duration-300">
+                Enquire
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="text-center text-xs text-charcoal/60 mt-6 italic">*Indicative sample prices per night (room only). Confirm final seasonal rates directly with the hosts.</p>
+    </div>
+  </section>
+
+  <!-- NEW: Home-Cooked Himachali Menu Section -->
+  <section id="menu" class="py-20 sm:py-24 bg-white px-4 sm:px-8 border-t border-pine/10">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-2">Kitchen &amp; Flavours</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine">Home-Cooked Himachali Menu</h2>
+        <p class="mt-3 text-sm text-charcoal/75">Prepared fresh to order in our family kitchen. Sample menu &amp; indicative prices for preview.</p>
+      </div>
+
+      <!-- Menu Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
+        <button type="button" data-menu-tab="breakfast" class="menu-tab active px-5 py-2.5 rounded-full text-xs font-semibold bg-pine text-white transition">Breakfast</button>
+        <button type="button" data-menu-tab="mains" class="menu-tab px-5 py-2.5 rounded-full text-xs font-semibold bg-cream text-pine hover:bg-pine/10 transition">Lunch &amp; Dinner</button>
+        <button type="button" data-menu-tab="chai" class="menu-tab px-5 py-2.5 rounded-full text-xs font-semibold bg-cream text-pine hover:bg-pine/10 transition">Chai &amp; Snacks</button>
+      </div>
+
+      <!-- Menu Panels -->
+      <div class="reveal bg-cream rounded-3xl p-6 sm:p-10 border border-pine/10 shadow-soft">
+        <!-- Breakfast -->
+        <div id="menu-breakfast" class="menu-panel grid sm:grid-cols-2 gap-6">
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Stuffed Pahadi Paratha</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Aloo, gobhi, or paneer served with fresh curd &amp; homemade pickle.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹180</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Classic Poha / Upma</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Light morning comfort cooked with peanuts, curry leaves &amp; lemon.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹150</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10 sm:border-b-0 sm:pb-0">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Himachali Siddu (Morning Special)</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Steamed wheat bread filled with spiced walnut-poppy paste &amp; warm ghee.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹220</span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Bread Omelette / Toast &amp; Jam</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Farm-style omelette or toasted sourdough with butter &amp; fruit jam.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹160</span>
+          </div>
+        </div>
+
+        <!-- Lunch & Dinner -->
+        <div id="menu-mains" class="menu-panel hidden grid sm:grid-cols-2 gap-6">
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Traditional Himachali Thali</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Madra, dal tadka, seasonal sabzi, steamed rice, roti &amp; sweet kheer.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹380</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Chana Madra &amp; Rice</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Slow-cooked chickpeas in aromatic yoghurt &amp; mountain spice gravy.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹280</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10 sm:border-b-0 sm:pb-0">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Rajmah Chawal (Comfort Bowl)</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Red kidney beans simmered home-style, served with ghee-topped rice.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹240</span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Kadhi Pakora &amp; Tawa Roti</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Tangy yoghurt curry with crispy fritters and warm whole-wheat rotis.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹240</span>
+          </div>
+        </div>
+
+        <!-- Chai & Snacks -->
+        <div id="menu-chai" class="menu-panel hidden grid sm:grid-cols-2 gap-6">
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Adrak-Elaichi Mountain Chai</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Freshly crushed ginger &amp; cardamom boiled with creamy milk.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹60</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Mix Veg Pakora Platter</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Crispy evening fritters paired with fresh mint-coriander chutney.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹150</span>
+          </div>
+          <div class="flex justify-between items-start gap-4 pb-4 border-b border-pine/10 sm:border-b-0 sm:pb-0">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Pahadi Maggi Bowl</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Everyone's favourite hill classic loaded with fresh vegetables &amp; butter.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹120</span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-pine">Fresh Lemon-Honey Tea</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Warm soothing infusion ideal after a peaceful morning walk.</p>
+            </div>
+            <span class="font-semibold text-cedar text-sm whitespace-nowrap">₹70</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: The Family Behind Pahadi Aangan -->
+  <section id="family" class="py-20 sm:py-24 bg-cream-warm/60 px-4 sm:px-8 border-t border-pine/10">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal reveal-left">
+        <div class="rounded-3xl overflow-hidden shadow-elevated border border-gold/30 group">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80" alt="Warm family hospitality at Pahadi Aangan" class="w-full h-[360px] object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+        </div>
+      </div>
+      <div class="lg:col-span-7 reveal reveal-right">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-2">The Family</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine">Hosted With Heart, Not Just Hospitality</h2>
+        <p class="mt-5 text-charcoal/80 leading-relaxed text-sm sm:text-base">
+          Pahadi Aangan is run by our family right here in Una. We believe a great mountain stay isn't just about the view outside your window — it's about the warmth inside the house, the aroma of dinner simmering in the kitchen, and knowing someone genuinely cares that you feel comfortable.
+        </p>
+        <p class="mt-3 text-charcoal/75 leading-relaxed text-sm sm:text-base">
+          Whether you need early-morning directions to Chintpurni Temple, quiet local walking trails, or an extra cup of ginger chai on a rainy evening, we are always just across the courtyard.
+        </p>
+        <p class="mt-4 text-xs text-cedar font-medium italic">
+          *Host names and family portrait can be updated with your own photos and story anytime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: The Place & Interactive Map Location -->
+  <section id="location" class="py-20 sm:py-24 bg-white px-4 sm:px-8 border-t border-pine/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-2">The Place &amp; Directions</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine">Find Us in Una, Himachal Pradesh</h2>
+        <p class="mt-3 text-sm text-charcoal/75">Tucked peacefully in the Shivalik foothills with easy road connectivity from Chandigarh, Amritsar, and Dharamshala.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- Map Embed -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-soft border border-pine/10 min-h-[340px]">
+          <iframe
+            title="Map location of Una, Himachal Pradesh"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=76.19%2C31.40%2C76.35%2C31.54&layer=mapnik&marker=31.4685%2C76.2708"
+            class="w-full h-full min-h-[340px] border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <!-- Distances Card -->
+        <div class="lg:col-span-5 bg-cream rounded-3xl p-7 border border-pine/10 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-pine mb-4">Approximate Distances</h3>
+            <ul class="space-y-4 text-sm text-charcoal/80">
+              <li class="flex items-center justify-between pb-3 border-b border-pine/10">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-gopuram text-cedar"></i>Chintpurni Temple</span>
+                <span class="font-semibold text-pine">~48 km</span>
+              </li>
+              <li class="flex items-center justify-between pb-3 border-b border-pine/10">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-water text-cedar"></i>Gobind Sagar Lake</span>
+                <span class="font-semibold text-pine">~42 km</span>
+              </li>
+              <li class="flex items-center justify-between pb-3 border-b border-pine/10">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-train text-cedar"></i>Una Himachal Railway Station</span>
+                <span class="font-semibold text-pine">~5 km</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-city text-cedar"></i>Chandigarh</span>
+                <span class="font-semibold text-pine">~115 km</span>
+              </li>
+            </ul>
+          </div>
+          <p class="mt-6 text-[11px] text-charcoal/60 italic">
+            *Exact homestay pin and driving instructions will be shared after your enquiry is confirmed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Animated Himachal Destinations Section ("Explore Una") -->
+  <section id="explore" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-3">Local Travel Gallery</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine">
+          Explore Una
+        </h2>
+        <p class="mt-3 text-charcoal/75 text-sm sm:text-base">
+          Discover sacred temples, serene lakeside views, and timeless Shivalik landscapes just a scenic drive from Pahadi Aangan. Click any destination for travel highlights.
+        </p>
+      </div>
+      <span class="text-xs uppercase tracking-[0.18em] text-pine/70 font-semibold flex items-center gap-2">
+        <i class="fa-regular fa-hand-pointer text-cedar"></i> Tap a card to explore
+      </span>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Destination 1 -->
+      <button type="button" data-dest="chintpurni" class="open-dest-modal reveal text-left group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-soft focus:outline-none focus:ring-2 focus:ring-cedar" style="transition-delay: 0ms;">
+        <img src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=900&q=80" alt="Chintpurni Temple spiritual destination" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/92 via-pine-dark/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Sacred Shakti Peeth</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1">Chintpurni Temple</h3>
+          <p class="text-xs text-cream/80 mt-2 line-clamp-2">Revered hilltop shrine set amid calm pine-clad ridges of the Shivalik range.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs text-gold mt-3 font-medium">Read Travel Notes <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+        </div>
+      </button>
+
+      <!-- Destination 2 -->
+      <button type="button" data-dest="barbhag" class="open-dest-modal reveal text-left group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-soft focus:outline-none focus:ring-2 focus:ring-cedar" style="transition-delay: 100ms;">
+        <img src="https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=900&q=80" alt="Dera Baba Barbhag Singh peaceful shrine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/92 via-pine-dark/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Spiritual Heritage</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1">Dera Baba Barbhag Singh</h3>
+          <p class="text-xs text-cream/80 mt-2 line-clamp-2">Historic sanctuary in Mairi surrounded by quiet greenery and mountain streams.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs text-gold mt-3 font-medium">Read Travel Notes <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+        </div>
+      </button>
+
+      <!-- Destination 3 -->
+      <button type="button" data-dest="gobindsagar" class="open-dest-modal reveal text-left group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-soft focus:outline-none focus:ring-2 focus:ring-cedar" style="transition-delay: 200ms;">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Gobind Sagar Lake panoramic water view" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/92 via-pine-dark/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Lakeside Escape</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1">Gobind Sagar Lake</h3>
+          <p class="text-xs text-cream/80 mt-2 line-clamp-2">Mirror-like emerald reservoir framed by rolling hills, perfect for sunset drives.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs text-gold mt-3 font-medium">Read Travel Notes <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+        </div>
+      </button>
+
+      <!-- Destination 4 -->
+      <button type="button" data-dest="landscapes" class="open-dest-modal reveal text-left group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-soft focus:outline-none focus:ring-2 focus:ring-cedar" style="transition-delay: 300ms;">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Scenic Una valley and Shivalik landscapes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/92 via-pine-dark/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Scenic Trails</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1">Una Landscapes</h3>
+          <p class="text-xs text-cream/80 mt-2 line-clamp-2">Golden mustard fields, quiet village lanes, and mist-draped Shivalik viewpoints.</p>
+          <span class="inline-flex items-center gap-1.5 text-xs text-gold mt-3 font-medium">Read Travel Notes <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Himachali Experiences Section -->
+  <section id="experiences" class="py-20 sm:py-24 bg-pine text-cream px-4 sm:px-8 relative overflow-hidden">
+    <!-- Subtle decorative pattern glow -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-gold mb-3">Authentic Moments</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
+          Experience the Pahadi Life.
+        </h2>
+        <p class="mt-4 text-cream/80 text-sm sm:text-base">
+          Beyond a comfortable bed, immerse yourself in the flavours, rhythms, and peaceful rituals of Himachal Pradesh.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Experience 1 -->
+        <button type="button" id="exp-food-card" class="reveal text-left group rounded-3xl bg-white/5 border border-white/10 overflow-hidden backdrop-blur-sm transition-all duration-400 hover:-translate-y-2 hover:border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold" style="transition-delay: 0ms;">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" alt="Traditional Himachali food Dham and Siddu" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-white">Traditional Himachali Food</h3>
+            <p class="mt-2 text-xs text-cream/75 leading-relaxed">
+              Savour home-style Dham, steamed Siddu with ghee, and freshly brewed mountain chai served warm in the courtyard.
+            </p>
+            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-gold group-hover:translate-x-1 transition-transform">
+              View Full Menu <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Experience 2 -->
+        <div class="reveal group rounded-3xl bg-white/5 border border-white/10 overflow-hidden backdrop-blur-sm transition-all duration-400 hover:-translate-y-2 hover:border-gold/50" style="transition-delay: 100ms;">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Golden mountain sunrise over valleys" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-white">Mountain Sunrise</h3>
+            <p class="mt-2 text-xs text-cream/75 leading-relaxed">
+              Step onto the terrace as first light spills across the ridges, clearing the morning mist in complete serenity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Experience 3 -->
+        <button type="button" id="exp-culture-card" class="reveal text-left group rounded-3xl bg-white/5 border border-white/10 overflow-hidden backdrop-blur-sm transition-all duration-400 hover:-translate-y-2 hover:border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold" style="transition-delay: 200ms;">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Warm local Himachali people and mountain culture" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-white">Local Culture</h3>
+            <p class="mt-2 text-xs text-cream/75 leading-relaxed">
+              Connect with stories, folk traditions, and the heartfelt warmth that makes Himachal feel like an old friend.
+            </p>
+            <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-gold group-hover:translate-x-1 transition-transform">
+              Explore Culture <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </span>
+          </div>
+        </button>
+        <div id="testimonial-dots" class="flex items-center gap-2.5" role="tablist" aria-label="Testimonial slides">
+          <button type="button" class="t-dot w-6 h-2 rounded-full bg-cedar transition-all duration-300" data-index="0" aria-label="Go to slide 1"></button>
+          <button type="button" class="t-dot w-2 h-2 rounded-full bg-pine/20 transition-all duration-300" data-index="1" aria-label="Go to slide 2"></button>
+          <button type="button" class="t-dot w-2 h-2 rounded-full bg-pine/20 transition-all duration-300" data-index="2" aria-label="Go to slide 3"></button>
+        </div>
+        <button type="button" id="next-testimonial" aria-label="Next testimonial" class="w-11 h-11 rounded-full border border-pine/20 text-pine hover:bg-pine hover:text-white transition-all duration-300 flex items-center justify-center">
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Animated Booking Enquiry Section (Contact) -->
+  <section id="contact" class="py-20 sm:py-28 bg-cream-warm/90 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+      <!-- Info Column -->
+      <div class="lg:col-span-5 reveal reveal-left">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-3">Booking Enquiry</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pine leading-tight">
+          Begin Your Mountain Escape
+        </h2>
+        <p class="mt-4 text-charcoal/75 leading-relaxed text-sm sm:text-base">
+          Share your preferred dates and room choice. Our hosts will use this information to prepare a personalised stay response once the live backend is connected.
+        </p>
+
+        <div class="mt-8 space-y-5">
+          <div class="flex items-start gap-4">
+            <span class="w-11 h-11 rounded-2xl bg-pine text-gold flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <div>
+              <h3 class="font-semibold text-pine text-sm">Location</h3>
+              <p class="text-xs text-charcoal/70 mt-0.5">Pahadi Aangan Homestay, Una, Himachal Pradesh, India</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-11 h-11 rounded-2xl bg-pine text-gold flex items-center justify-center shrink-0">
+              <i class="fa-regular fa-clock"></i>
+            </span>
+            <div>
+              <h3 class="font-semibold text-pine text-sm">Enquiry Hours</h3>
+              <p class="text-xs text-charcoal/70 mt-0.5">Open daily for stay enquiries • Demo mode active</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry-Only Disclaimer Box -->
+        <div class="mt-8 p-4 rounded-2xl bg-pine/5 border border-pine/15 text-xs text-charcoal/80 leading-relaxed">
+          <p class="font-semibold text-pine mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-cedar"></i> Enquiry-Only Disclaimer
+          </p>
+          Submitting this form does <strong>not</strong> send a message to a live server or confirm a booking. It provides a demo confirmation summary for preview purposes until a real backend is integrated.
+        </div>
+      </div>
+
+      <!-- Form Column -->
+      <div class="lg:col-span-7 reveal reveal-right">
+        <form id="enquiry-form" class="bg-white rounded-3xl p-6 sm:p-10 shadow-elevated border border-pine/10" novalidate>
+          <!-- Demo Confirmation Banner -->
+          <div id="enquiry-success" class="hidden mb-6 p-5 rounded-2xl bg-pine/5 border border-pine/25 text-pine" role="status">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-xl text-cedar mt-0.5"></i>
+              <div>
+                <h4 class="font-serif text-lg font-semibold">Demo Enquiry Summary Prepared</h4>
+                <p class="text-xs text-charcoal/75 mt-1">
+                  No message was sent to a backend and no booking is confirmed. Here is your validated demo summary:
+                </p>
+                <div id="enquiry-summary-details" class="mt-3 text-xs space-y-1 text-charcoal bg-cream rounded-xl p-3 border border-pine/10"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Full Name -->
+            <div class="floating-group">
+              <input type="text" id="eq-name" class="floating-input" placeholder=" " required />
+              <label for="eq-name" class="floating-label">Full Name *</label>
+              <p class="field-error text-[11px] text-red-700 mt-1 hidden"></p>
+            </div>
+
+            <!-- Email / Phone -->
+            <div class="floating-group">
+              <input type="text" id="eq-contact" class="floating-input" placeholder=" " required />
+              <label for="eq-contact" class="floating-label">Email or Phone *</label>
+              <p class="field-error text-[11px] text-red-700 mt-1 hidden"></p>
+            </div>
+
+            <!-- Room Selection -->
+            <div class="floating-group sm:col-span-2">
+              <select id="eq-room" class="floating-input has-value" required>
+                <option value="Deodar Suite">Deodar Suite (2–3 Guests)</option>
+                <option value="Dhauladhar View Room">Dhauladhar View Room (2 Guests)</option>
+                <option value="Apple Blossom Cottage">Apple Blossom Cottage (2–4 Guests)</option>
+                <option value="Not Sure Yet">Not Sure Yet — Recommend for Me</option>
+              </select>
+              <label for="eq-room" class="floating-label">Preferred Room *</label>
+            </div>
+
+            <!-- Check-in -->
+            <div class="floating-group">
+              <input type="date" id="eq-checkin" class="floating-input has-value" placeholder=" " required />
+              <label for="eq-checkin" class="floating-label">Check-in Date *</label>
+              <p class="field-error text-[11px] text-red-700 mt-1 hidden"></p>
+            </div>
+
+            <!-- Check-out -->
+            <div class="floating-group">
+              <input type="date" id="eq-checkout" class="floating-input has-value" placeholder=" " required />
+              <label for="eq-checkout" class="floating-label">Check-out Date *</label>
+              <p class="field-error text-[11px] text-red-700 mt-1 hidden"></p>
+            </div>
+
+            <!-- Guests -->
+            <div class="floating-group sm:col-span-2">
+              <select id="eq-guests" class="floating-input has-value">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="8">7–8 Guests</option>
+                <option value="10">10+ Guests</option>
+              </select>
+              <label for="eq-guests" class="floating-label">Number of Guests</label>
+            </div>
+
+            <!-- Message -->
+            <div class="floating-group sm:col-span-2">
+              <textarea id="eq-message" rows="3" class="floating-input resize-none" placeholder=" "></textarea>
+              <label for="eq-message" class="floating-label">Special Requests or Questions (Optional)</label>
+            </div>
+          </div>
+
+          <button type="submit" class="mt-6 w-full py-4 rounded-xl bg-pine hover:bg-pine-light text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-pine/20 flex items-center justify-center gap-2">
+            <span>Submit Demo Enquiry</span>
+            <i class="fa-solid fa-paper-plane text-gold text-xs"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final Cinematic Parallax Section -->
+  <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-pine-dark">
+    <div
+      id="final-parallax"
+      class="hero-bg"
+      style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=2000&q=80');"
+      role="img"
+      aria-label="Misty mountain peaks at dusk"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/90 via-pine-dark/60 to-pine-dark/70" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center reveal">
+      <span class="inline-block text-xs font-semibold uppercase tracking-[0.26em] text-gold mb-4">Your Retreat Awaits</span>
+      <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight">
+        Leave Behind the Noise. Come Home to the Mountains.
+      </h2>
+      <p class="mt-6 text-base sm:text-lg text-cream/90 font-light max-w-xl mx-auto leading-relaxed">
+        Sometimes, all you need is fresh mountain air, a warm cup of chai and a place that feels like home.
+      </p>
+      <a href="#contact" class="mt-9 inline-flex items-center gap-3 px-9 py-4 rounded-full bg-cedar hover:bg-cedar-light text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl shadow-xl shadow-black/30">
+        <span>Book Your Stay</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Guest Feedback Section -->
+  <section id="feedback" class="py-20 sm:py-24 bg-cream px-4 sm:px-8 border-t border-pine/10">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-cedar mb-2">Share Your Thoughts</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pine">Leave Us Your Feedback</h2>
+        <p class="mt-3 text-sm text-charcoal/75">
+          How was your visit to Pahadi Aangan or your experience browsing our website? We'd love to hear from you.
+        </p>
+      </div>
+
+      <form id="feedback-form" class="reveal bg-white rounded-3xl p-6 sm:p-9 shadow-soft border border-pine/10 space-y-5" novalidate>
+        <!-- Demo Confirmation Banner -->
+        <div id="feedback-success" class="hidden p-4 rounded-2xl bg-pine/5 border border-pine/20 text-pine" role="status">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-circle-check text-lg text-cedar mt-0.5"></i>
+            <div>
+              <h3 class="font-serif text-base font-semibold">Thank You for Your Feedback! (Demo)</h3>
+              <p class="text-xs text-charcoal/75 mt-1">
+                This is a preview form — your feedback wasn't sent to a live server, but we've recorded your demo submission below:
+              </p>
+              <div id="feedback-summary" class="mt-2.5 text-xs text-charcoal bg-cream rounded-xl p-3 border border-pine/10 space-y-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Star Rating -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-[0.16em] text-pine mb-2">Overall Experience</label>
+          <div id="feedback-stars" class="flex items-center gap-2" role="radiogroup" aria-label="Star rating">
+            <button type="button" data-star="1" class="star-btn text-2xl text-gold/35 hover:text-gold transition-transform hover:scale-110 focus:outline-none" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="2" class="star-btn text-2xl text-gold/35 hover:text-gold transition-transform hover:scale-110 focus:outline-none" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="3" class="star-btn text-2xl text-gold/35 hover:text-gold transition-transform hover:scale-110 focus:outline-none" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="4" class="star-btn text-2xl text-gold/35 hover:text-gold transition-transform hover:scale-110 focus:outline-none" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="5" class="star-btn text-2xl text-gold/35 hover:text-gold transition-transform hover:scale-110 focus:outline-none" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+            <span id="feedback-rating-text" class="ml-2 text-xs font-medium text-charcoal/60">Tap to rate</span>
+          </div>
+          <input type="hidden" id="fb-rating" value="0" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="floating-group">
+            <input type="text" id="fb-name" class="floating-input" placeholder=" " required />
+            <label for="fb-name" class="floating-label">Your Name *</label>
+          </div>
+          <div class="floating-group">
+            <input type="email" id="fb-email" class="floating-input" placeholder=" " />
+            <label for="fb-email" class="floating-label">Email (Optional)</label>
+          </div>
+        </div>
+
+        <div class="floating-group">
+          <textarea id="fb-message" rows="3" class="floating-input resize-none" placeholder=" " required></textarea>
+          <label for="fb-message" class="floating-label">Your Feedback or Suggestions *</label>
+        </div>
+
+        <p id="feedback-error" class="hidden text-xs font-medium text-red-700" role="alert"></p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <span class="text-[11px] text-charcoal/60 italic">Demo mode: feedback is previewed locally.</span>
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-pine hover:bg-pine-light text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-pine/15 flex items-center justify-center gap-2">
+            <span>Submit Feedback</span>
+            <i class="fa-solid fa-heart text-gold text-xs"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12. Footer -->
+  <footer class="bg-pine-dark text-cream/80 py-14 px-4 sm:px-8 border-t border-gold/15">
+    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center text-gold">
+            <i class="fa-solid fa-mountain-sun"></i>
+          </span>
+          <div>
+            <span class="block font-serif text-xl font-semibold text-white">Pahadi Aangan</span>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-gold/80">Boutique Mountain Homestay</span>
+          </div>
+        </div>
+        <p class="text-sm text-cream/70 max-w-sm leading-relaxed">
+          An intimate sanctuary in Una, Himachal Pradesh celebrating slow living, traditional warmth, and the timeless beauty of the Shivalik foothills.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-white text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#about" class="hover:text-gold transition-colors">Our Story</a></li>
+          <li><a href="#rooms" class="hover:text-gold transition-colors">Rooms &amp; Suites</a></li>
+          <li><a href="#explore" class="hover:text-gold transition-colors">Explore Una</a></li>
+          <li><a href="#experiences" class="hover:text-gold transition-colors">Pahadi Experiences</a></li>
+          <li><a href="#contact" class="hover:text-gold transition-colors">Enquiry Form</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-white text-lg mb-4">Location</h3>
+        <p class="text-sm text-cream/70 leading-relaxed">
+          Una, Himachal Pradesh<br />
+          India — Shivalik Foothills
+        </p>
+        <p class="mt-3 text-xs text-gold/80">
+          *Demo preview website. Contact details &amp; live booking backend pending owner setup.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/55">
+      <p>&copy; <span id="footer-year"></span> Pahadi Aangan Homestay. Crafted with mountain warmth.</p>
+      <p>Una, Himachal Pradesh</p>
+    </div>
+  </footer>
+
+  <!-- 9. Floating WhatsApp Demo Button & Popover -->
+  <div class="fixed bottom-6 right-5 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <!-- Demo Popover -->
+    <div id="whatsapp-popover" class="hidden w-72 sm:w-80 bg-white rounded-2xl shadow-elevated border border-pine/15 p-5 text-charcoal" role="dialog" aria-label="WhatsApp Demo Notice">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 text-pine font-semibold text-sm">
+          <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
+          <span>WhatsApp Enquiry (Demo)</span>
+        </div>
+        <button type="button" id="close-wa-popover" class="text-charcoal/50 hover:text-charcoal" aria-label="Close WhatsApp notice">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-charcoal/75 leading-relaxed">
+        This is a <strong>demo interaction</strong>. A direct WhatsApp chat link will be activated here once the homestay owner's official phone number is configured.
+      </p>
+      <a href="#contact" id="wa-go-contact" class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cedar hover:underline">
+        Use the Enquiry Form instead <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </a>
+    </div>
+
+    <!-- Floating Button -->
+    <button
+      type="button"
+      id="whatsapp-btn"
+      aria-label="Open WhatsApp Enquiry Demo"
+      class="group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1FB858] text-white rounded-full p-3.5 sm:px-5 sm:py-3.5 shadow-xl shadow-black/25 transition-all duration-300 hover:-translate-y-1"
+    >
+      <i class="fa-brands fa-whatsapp text-2xl leading-none"></i>
+      <span class="hidden sm:inline text-xs font-semibold tracking-wide">Chat (Demo)</span>
+    </button>
+  </div>
+
+  <!-- Back-to-Top Button -->
+  <button
+    type="button"
+    id="back-to-top"
+    aria-label="Back to top"
+    class="fixed bottom-6 left-5 sm:left-6 z-40 w-11 h-11 rounded-full bg-pine hover:bg-cedar text-white shadow-lg opacity-0 pointer-events-none translate-y-4 transition-all duration-300 flex items-center justify-center"
+  >
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- Room Details Modal -->
+  <div id="room-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-pine-dark/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+    <div class="modal-panel relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <button type="button" class="close-modal absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-pine shadow-md flex items-center justify-center transition" aria-label="Close room modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="h-56 sm:h-64 overflow-hidden shrink-0">
+        <img id="room-modal-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <span id="room-modal-badge" class="inline-block text-[11px] font-semibold uppercase tracking-widest text-cedar mb-1"></span>
+        <h3 id="room-modal-title" class="font-serif text-3xl font-semibold text-pine"></h3>
+        <p id="room-modal-capacity" class="text-xs font-medium text-charcoal/60 mt-1"></p>
+        <p id="room-modal-desc" class="mt-4 text-sm text-charcoal/80 leading-relaxed"></p>
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-pine">Room Amenities</h4>
+        <ul id="room-modal-amenities" class="mt-3 grid sm:grid-cols-2 gap-2.5 text-sm text-charcoal/80"></ul>
+        <div class="mt-7 pt-5 border-t border-pine/10 flex flex-col sm:flex-row gap-3">
+          <button type="button" id="room-modal-enquire" class="flex-1 py-3.5 px-6 rounded-full bg-cedar hover:bg-cedar-light text-white font-semibold text-sm transition-all">
+            Enquire About This Room
+          </button>
+          <button type="button" class="close-modal py-3.5 px-6 rounded-full border border-pine/20 text-pine font-medium text-sm hover:bg-cream transition-all">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Details Modal -->
+  <div id="dest-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-pine-dark/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dest-modal-title">
+    <div class="modal-panel relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <button type="button" class="close-modal absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-pine shadow-md flex items-center justify-center transition" aria-label="Close destination modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="h-56 sm:h-64 overflow-hidden shrink-0">
+        <img id="dest-modal-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <span id="dest-modal-tag" class="inline-block text-[11px] font-semibold uppercase tracking-widest text-cedar mb-1"></span>
+        <h3 id="dest-modal-title" class="font-serif text-3xl font-semibold text-pine"></h3>
+        <p id="dest-modal-desc" class="mt-4 text-sm text-charcoal/80 leading-relaxed"></p>
+        <div class="mt-6 p-4 rounded-2xl bg-cream border border-pine/10">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.16em] text-pine mb-2">Travel Tips &amp; Highlights</h4>
+          <ul id="dest-modal-tips" class="space-y-2 text-sm text-charcoal/80"></ul>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" class="close-modal py-3 px-6 rounded-full bg-pine text-white text-sm font-medium hover:bg-pine-light transition">
+            Close Guide
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Culture Modal -->
+  <div id="culture-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-pine-dark/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="culture-modal-title">
+    <div class="modal-panel relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <button type="button" class="close-modal absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-pine shadow-md flex items-center justify-center transition" aria-label="Close culture modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="h-56 sm:h-64 overflow-hidden shrink-0 relative">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80" alt="Traditional Himachali people, culture and mountain heritage" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/80 via-pine-dark/20 to-transparent"></div>
+        <div class="absolute bottom-4 left-6 text-white">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-gold">Heritage of Una &amp; Himachal</span>
+          <h3 id="culture-modal-title" class="font-serif text-3xl font-semibold">Fascinating Local Culture</h3>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <p class="text-sm text-charcoal/80 leading-relaxed">
+          Life in Una and the Shivalik foothills moves to a gentler rhythm shaped by warmth, devotion, and community. Every season brings its own songs, shared meals, and timeless stories passed down across generations.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-cream border border-pine/10">
+            <h4 class="font-serif text-base font-semibold text-pine flex items-center gap-2"><i class="fa-solid fa-hands-praying text-cedar text-sm"></i>Atithi Devo Bhava</h4>
+            <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">Guests are welcomed like family—often greeted with a warm cup of ginger-cardamom chai and unhurried conversation in the courtyard.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-pine/10">
+            <h4 class="font-serif text-base font-semibold text-pine flex items-center gap-2"><i class="fa-solid fa-music text-cedar text-sm"></i>Folk Songs &amp; Festivals</h4>
+            <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">From colourful Navratri melas around Chintpurni to joyful Pahadi folk songs during harvest and weddings, music brings the hills alive.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-pine/10">
+            <h4 class="font-serif text-base font-semibold text-pine flex items-center gap-2"><i class="fa-solid fa-utensils text-cedar text-sm"></i>The Spirit of Dham</h4>
+            <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">Traditional celebratory feasts called Dham are slow-cooked in brass vessels and served together, celebrating community and gratitude.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-pine/10">
+            <h4 class="font-serif text-base font-semibold text-pine flex items-center gap-2"><i class="fa-solid fa-seedling text-cedar text-sm"></i>Slow Village Living</h4>
+            <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">Morning walks past mustard fields, handwoven woollen shawls, and starlit evenings offer a refreshing glimpse into authentic hill life.</p>
+          </div>
+        </div>
+        <!-- Himachali Culture Photo Gallery -->
+        <div class="pt-2">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-pine mb-3 flex items-center gap-2">
+            <i class="fa-regular fa-images text-cedar"></i> Glimpses of Himachali Culture
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-pine/10">
+              <img src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=600&q=80" alt="Traditional hill temple architecture and devotion" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/80 via-transparent to-transparent flex items-end p-2.5">
+                <span class="text-[11px] font-medium text-cream">Hill Temples</span>
+              </div>
+            </div>
+            <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-pine/10">
+              <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80" alt="Traditional Himachali Dham feast served fresh" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/80 via-transparent to-transparent flex items-end p-2.5">
+                <span class="text-[11px] font-medium text-cream">Festive Dham</span>
+              </div>
+            </div>
+            <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-pine/10 col-span-2 sm:col-span-1">
+              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Himalayan village heritage and mountain life" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/80 via-transparent to-transparent flex items-end p-2.5">
+                <span class="text-[11px] font-medium text-cream">Village Heritage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-end">
+          <button type="button" id="culture-to-menu" class="py-3 px-6 rounded-full bg-cedar hover:bg-cedar-light text-white text-sm font-semibold transition">
+            Explore the Full Menu
+          </button>
+          <button type="button" class="close-modal py-3 px-6 rounded-full bg-pine text-white text-sm font-medium hover:bg-pine-light transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Footer year
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Hide subtle page loader on load
+      window.addEventListener('load', () => {
+        const loader = document.getElementById('page-loader');
+        if (loader) {
+          setTimeout(() => loader.classList.add('hidden-loader'), 250);
+        }
+      });
+
+      // Set min date = today for date pickers
+      const todayISO = new Date().toISOString().split('T')[0];
+      ['planner-checkin', 'planner-checkout', 'eq-checkin', 'eq-checkout'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('min', todayISO);
+      });
+
+      // Sticky Navbar & Back-to-Top & Parallax
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('back-to-top');
+      const heroParallax = document.getElementById('hero-parallax');
+      const finalParallax = document.getElementById('final-parallax');
+
+      function handleScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        // Navbar background
+        if (navbar) {
+          if (scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+          }
+        }
+
+        // Back-to-top visibility
+        if (backToTop) {
+          if (scrollY > 500) {
+            backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+          } else {
+            backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+          }
+        }
+
+        // Subtle Parallax
+        if (!prefersReducedMotion) {
+          if (heroParallax && scrollY < window.innerHeight * 1.2) {
+            heroParallax.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0) scale(1.06)`;
+          }
+          if (finalParallax) {
+            const rect = finalParallax.parentElement.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              const offset = (rect.top - window.innerHeight / 2) * 0.1;
+              finalParallax.style.transform = `translate3d(0, ${offset}px, 0) scale(1.08)`;
+            }
+          }
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      // Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = mobileMenu.classList.contains('max-h-96');
+        if (isOpen || forceClose) {
+          mobileMenu.classList.remove('max-h-96', 'opacity-100');
+          mobileMenu.classList.add('max-h-0', 'opacity-0');
+          mobileIcon.classList.replace('fa-xmark', 'fa-bars');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('max-h-0', 'opacity-0');
+          mobileMenu.classList.add('max-h-96', 'opacity-100');
+          mobileIcon.classList.replace('fa-bars', 'fa-xmark');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+      }
+
+      // Intersection Observer for Scroll-Triggered Animations & Counters
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                // Animate any counters inside
+                entry.target.querySelectorAll('.counter').forEach(animateCounter);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('in-view'));
+        document.querySelectorAll('.counter').forEach((c) => {
+          c.textContent = c.dataset.target;
+        });
+      }
+
+      function animateCounter(el) {
+        if (el.dataset.animated) return;
+        el.dataset.animated = 'true';
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Helper: Prefill Contact Form & Scroll
+      function prefillAndScrollToEnquiry({ checkin, checkout, guests, room }) {
+        const eqRoom = document.getElementById('eq-room');
+        const eqCheckin = document.getElementById('eq-checkin');
+        const eqCheckout = document.getElementById('eq-checkout');
+        const eqGuests = document.getElementById('eq-guests');
+
+        const toHighlight = [];
+        if (room && eqRoom) {
+          eqRoom.value = room;
+          toHighlight.push(eqRoom);
+        }
+        if (checkin && eqCheckin) {
+          eqCheckin.value = checkin;
+          toHighlight.push(eqCheckin);
+        }
+        if (checkout && eqCheckout) {
+          eqCheckout.value = checkout;
+          toHighlight.push(eqCheckout);
+        }
+        if (guests && eqGuests) {
+          eqGuests.value = guests;
+          toHighlight.push(eqGuests);
+        }
+
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+
+        setTimeout(() => {
+          toHighlight.forEach((field) => {
+            field.classList.remove('highlight-prefill');
+            void field.offsetWidth;
+            field.classList.add('highlight-prefill');
+          });
+        }, 450);
+      }
+
+      // 2. Stay Planner Validation & Prefill
+      const plannerForm = document.getElementById('planner-form');
+      const plannerError = document.getElementById('planner-error');
+
+      if (plannerForm) {
+        plannerForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const checkin = document.getElementById('planner-checkin').value;
+          const checkout = document.getElementById('planner-checkout').value;
+          const guests = document.getElementById('planner-guests').value;
+
+          if (!checkin || !checkout) {
+            plannerError.textContent = 'Please select both check-in and check-out dates to plan your stay.';
+            plannerError.classList.remove('hidden');
+            return;
+          }
+          if (checkout <= checkin) {
+            plannerError.textContent = 'Check-out date must be after your check-in date.';
+            plannerError.classList.remove('hidden');
+            return;
+          }
+
+          plannerError.classList.add('hidden');
+          prefillAndScrollToEnquiry({ checkin, checkout, guests });
+        });
+      }
+
+      // 4. Room Data & Modal
+      const roomData = {
+        deodar: {
+          badge: 'Signature Suite • ₹3,500/night*',
+          title: 'Deodar Suite',
+          capacity: 'Ideal for 2–3 Guests • King Bed + Daybed',
+          img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Crafted with warm cedar panelling and earthy Himachali textiles, the Deodar Suite offers a spacious retreat with a private sit-out balcony overlooking the tranquil Shivalik foothills.',
+          amenities: [
+            'Plush King-size bed',
+            'Private hillside balcony',
+            'Attached modern bathroom',
+            'Hot water & fresh linens',
+            'Tea & coffee kettle station',
+            'Warm ambient lighting',
+          ],
+        },
+        dhauladhar: {
+          badge: 'Scenic View Room • ₹2,800/night*',
+          title: 'Dhauladhar View Room',
+          capacity: 'Ideal for 2 Guests • Queen Bed',
+          img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Bathed in gentle morning light, the Dhauladhar View Room frames sweeping skies and calm valley vistas through wide panoramic windows — perfect for couples and peaceful solo escapes.',
+          amenities: [
+            'Comfortable Queen-size bed',
+            'Panoramic valley window',
+            'Cozy reading & chai corner',
+            'Attached modern bathroom',
+            'Fresh towels & essentials',
+            'Quiet upper-floor privacy',
+          ],
+        },
+        apple: {
+          badge: 'Private Family Cottage • ₹4,500/night*',
+          title: 'Apple Blossom Cottage',
+          capacity: 'Ideal for 2–4 Guests • Standalone Cottage',
+          img: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Our charming standalone cottage opens directly onto the garden courtyard. Designed for families and small groups, it pairs rustic mountain character with generous space to unwind together.',
+          amenities: [
+            'Spacious family layout',
+            'Direct courtyard garden access',
+            'Outdoor seating nook',
+            'Attached modern bathroom',
+            'Warm timber interiors',
+            'Tea & kettle corner',
+          ],
+        },
+      };
+
+      let activeRoomTitle = '';
+      const roomModal = document.getElementById('room-modal');
+      const roomModalEnquireBtn = document.getElementById('room-modal-enquire');
+
+      function openRoomModal(key) {
+        const data = roomData[key];
+        if (!data || !roomModal) return;
+        activeRoomTitle = data.title;
+        document.getElementById('room-modal-img').src = data.img;
+        document.getElementById('room-modal-img').alt = data.title;
+        document.getElementById('room-modal-badge').textContent = data.badge;
+        document.getElementById('room-modal-title').textContent = data.title;
+        document.getElementById('room-modal-capacity').textContent = data.capacity;
+        document.getElementById('room-modal-desc').textContent = data.desc;
+        document.getElementById('room-modal-amenities').innerHTML = data.amenities
+          .map((item) => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-cedar text-xs"></i><span>${item}</span></li>`)
+          .join('');
+        roomModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.querySelectorAll('.open-room-modal').forEach((btn) => {
+        btn.addEventListener('click', () => openRoomModal(btn.dataset.room));
+      });
+
+      document.querySelectorAll('.quick-enquire-room').forEach((btn) => {
+        btn.addEventListener('click', () => prefillAndScrollToEnquiry({ room: btn.dataset.enquireRoom }));
+      });
+
+      if (roomModalEnquireBtn) {
+        roomModalEnquireBtn.addEventListener('click', () => {
+          closeAllModals();
+          prefillAndScrollToEnquiry({ room: activeRoomTitle });
+        });
+      }
+
+      // 5. Destinations Data & Modal
+      const destData = {
+        chintpurni: {
+          tag: 'Sacred Shakti Peeth',
+          title: 'Chintpurni Temple',
+          img: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=1200&q=80',
+          desc: 'One of the most revered Shakti Peethas in northern India, Chintpurni Temple sits peacefully atop a forested ridge in Una district, offering both spiritual solace and sweeping hillside views.',
+          tips: [
+            'Visit early morning for quieter darshan and cool mountain air.',
+            'Wear comfortable walking shoes for the temple approach.',
+            'Great half-day excursion combined with a scenic hillside lunch.',
+          ],
+        },
+        barbhag: {
+          tag: 'Spiritual Heritage',
+          title: 'Dera Baba Barbhag Singh',
+          img: 'https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Nestled in the calm village of Mairi, this historic sanctuary attracts visitors seeking blessings, peace, and the gentle rhythm of traditional Himachali foothills.',
+          tips: [
+            'Known for its serene atmosphere outside peak festival dates.',
+            'Take time to enjoy the green valley roads leading to Mairi.',
+            'Ideal for guests interested in heritage and spiritual travel.',
+          ],
+        },
+        gobindsagar: {
+          tag: 'Lakeside Escape',
+          title: 'Gobind Sagar Lake',
+          img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Formed by the Bhakra Dam on the Sutlej River, Gobind Sagar Lake stretches through picturesque ridges, reflecting golden sunsets and misty mornings across calm waters.',
+          tips: [
+            'Late afternoon offers the best golden-hour photography.',
+            'Pack a light jacket if visiting during winter evenings.',
+            'Pairs well with a relaxed scenic drive through the surrounding hills.',
+          ],
+        },
+        landscapes: {
+          tag: 'Scenic Trails & Viewpoints',
+          title: 'Una Landscapes',
+          img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+          desc: 'Beyond its famous shrines, Una rewards unhurried explorers with verdant Shivalik hills, seasonal mustard fields, quiet village lanes, and crisp foothill horizons.',
+          tips: [
+            'Ideal for sunrise walks and casual nature photography.',
+            'Ask our hosts for quiet local walking routes near the homestay.',
+            'Best enjoyed at a slow, unhurried pace with a camera in hand.',
+          ],
+        },
+      };
+
+      const destModal = document.getElementById('dest-modal');
+      document.querySelectorAll('.open-dest-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = destData[btn.dataset.dest];
+          if (!data || !destModal) return;
+          document.getElementById('dest-modal-img').src = data.img;
+          document.getElementById('dest-modal-img').alt = data.title;
+          document.getElementById('dest-modal-tag').textContent = data.tag;
+          document.getElementById('dest-modal-title').textContent = data.title;
+          document.getElementById('dest-modal-desc').textContent = data.desc;
+          document.getElementById('dest-modal-tips').innerHTML = data.tips
+            .map((tip) => `<li class="flex items-start gap-2"><i class="fa-solid fa-compass text-cedar mt-1 text-xs"></i><span>${tip}</span></li>`)
+            .join('');
+          destModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.close-modal').forEach((btn) => btn.addEventListener('click', closeAllModals));
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllModals();
+          if (waPopover) waPopover.classList.add('hidden');
+        }
+      });
+
+      // 7. Testimonial Slider
+      const track = document.getElementById('testimonial-track');
+      const dots = document.querySelectorAll('.t-dot');
+      const prevBtn = document.getElementById('prev-testimonial');
+      const nextBtn = document.getElementById('next-testimonial');
+      let currentSlide = 0;
+      const totalSlides = dots.length;
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, i) => {
+          if (i === currentSlide) {
+            dot.classList.remove('w-2', 'bg-pine/20');
+            dot.classList.add('w-6', 'bg-cedar');
+          } else {
+            dot.classList.remove('w-6', 'bg-cedar');
+            dot.classList.add('w-2', 'bg-pine/20');
+          }
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index, 10)));
+      });
+
+      // 8. Enquiry Form Validation & Demo Feedback
+      const enquiryForm = document.getElementById('enquiry-form');
+      const enquirySuccess = document.getElementById('enquiry-success');
+      const summaryDetails = document.getElementById('enquiry-summary-details');
+
+      function setFieldError(input, message) {
+        const errorEl = input.parentElement.querySelector('.field-error');
+        if (message) {
+          input.classList.add('input-error');
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+          }
+        } else {
+          input.classList.remove('input-error');
+          if (errorEl) errorEl.classList.add('hidden');
+        }
+      }
+
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('eq-name');
+          const contactInput = document.getElementById('eq-contact');
+          const roomInput = document.getElementById('eq-room');
+          const checkinInput = document.getElementById('eq-checkin');
+          const checkoutInput = document.getElementById('eq-checkout');
+          const guestsInput = document.getElementById('eq-guests');
+          const messageInput = document.getElementById('eq-message');
+
+          let valid = true;
+
+          if (!nameInput.value.trim()) {
+            setFieldError(nameInput, 'Please enter your full name.');
+            valid = false;
+          } else {
+            setFieldError(nameInput, '');
+          }
+
+          if (!contactInput.value.trim()) {
+            setFieldError(contactInput, 'Please provide an email address or phone number.');
+            valid = false;
+          } else {
+            setFieldError(contactInput, '');
+          }
+
+          if (!checkinInput.value) {
+            setFieldError(checkinInput, 'Please select a check-in date.');
+            valid = false;
+          } else {
+            setFieldError(checkinInput, '');
+          }
+
+          if (!checkoutInput.value) {
+            setFieldError(checkoutInput, 'Please select a check-out date.');
+            valid = false;
+          } else if (checkinInput.value && checkoutInput.value <= checkinInput.value) {
+            setFieldError(checkoutInput, 'Check-out must be after check-in.');
+            valid = false;
+          } else {
+            setFieldError(checkoutInput, '');
+          }
+
+          if (!valid) {
+            enquirySuccess.classList.add('hidden');
+            return;
+          }
+
+          summaryDetails.innerHTML = `
+            <p><strong>Name:</strong> ${nameInput.value.trim()}</p>
+            <p><strong>Contact:</strong> ${contactInput.value.trim()}</p>
+            <p><strong>Room:</strong> ${roomInput.value}</p>
+            <p><strong>Dates:</strong> ${checkinInput.value} to ${checkoutInput.value} (${guestsInput.value} guest${guestsInput.value === '1' ? '' : 's'})</p>
+            ${messageInput.value.trim() ? `<p><strong>Notes:</strong> ${messageInput.value.trim()}</p>` : ''}
+          `;
+          enquirySuccess.classList.remove('hidden');
+          enquirySuccess.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+      }
+
+      // 9. Floating WhatsApp Demo Popover
+      const waBtn = document.getElementById('whatsapp-btn');
+      const waPopover = document.getElementById('whatsapp-popover');
+      const closeWa = document.getElementById('close-wa-popover');
+      const waGoContact = document.getElementById('wa-go-contact');
+
+      if (waBtn && waPopover) {
+        waBtn.addEventListener('click', () => waPopover.classList.toggle('hidden'));
+      }
+      if (closeWa && waPopover) {
+        closeWa.addEventListener('click', () => waPopover.classList.add('hidden'));
+      }
+      if (waGoContact && waPopover) {
+        waGoContact.addEventListener('click', () => waPopover.classList.add('hidden'));
+      }
+
+      // Menu Tabs Switcher
+      const menuTabs = document.querySelectorAll('.menu-tab');
+      const menuPanels = document.querySelectorAll('.menu-panel');
+      function switchMenuTab(target) {
+        menuTabs.forEach((t) => {
+          if (t.dataset.menuTab === target) {
+            t.classList.remove('bg-cream', 'text-pine');
+            t.classList.add('bg-pine', 'text-white');
+          } else {
+            t.classList.remove('bg-pine', 'text-white');
+            t.classList.add('bg-cream', 'text-pine');
+          }
+        });
+        menuPanels.forEach((panel) => {
+          if (panel.id === `menu-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+      menuTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchMenuTab(tab.dataset.menuTab));
+      });
+
+      // Experience Card: Traditional Himachali Food -> Scroll to Full Menu
+      const expFoodCard = document.getElementById('exp-food-card');
+      const menuSection = document.getElementById('menu');
+      function goToFullMenu() {
+        switchMenuTab('mains');
+        if (menuSection) {
+          menuSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+      if (expFoodCard) {
+        expFoodCard.addEventListener('click', goToFullMenu);
+      }
+
+      // Experience Card: Local Culture -> Open Culture Modal
+      const expCultureCard = document.getElementById('exp-culture-card');
+      const cultureModal = document.getElementById('culture-modal');
+      const cultureToMenu = document.getElementById('culture-to-menu');
+      if (expCultureCard && cultureModal) {
+        expCultureCard.addEventListener('click', () => {
+          cultureModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (cultureToMenu) {
+        cultureToMenu.addEventListener('click', () => {
+          closeAllModals();
+          goToFullMenu();
+        });
+      }
+
+      // Interactive Himachali Culture Dashboard in Hero
+      const heroScenes = {
+        mountains: {
+          img: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2000&q=85',
+          title: 'Shivalik Peaks & Peaceful Valleys',
+          desc: 'Tap the tabs above to preview traditional Himachali people, hill heritage, and festive culture right on the opening screen.',
+        },
+        people: {
+          img: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2000&q=85',
+          title: 'Warmth of Himachali People',
+          desc: 'Known for Atithi Devo Bhava—traditional Kullu caps, genuine smiles, and unhurried courtyard hospitality across Una.',
+        },
+        temple: {
+          img: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=2000&q=85',
+          title: 'Sacred Hill Temples & Heritage',
+          desc: 'From Chintpurni Shakti Peeth to timeless wooden sanctuaries tucked in the deodar forests of Himachal Pradesh.',
+        },
+        dham: {
+          img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=2000&q=85',
+          title: 'Festive Himachali Culture & Dham',
+          desc: 'Slow-cooked traditional feasts, folk music, and seasonal celebrations that bring the entire mountain community together.',
+        },
+      };
+      const heroSceneBtns = document.querySelectorAll('.hero-scene-btn');
+      const heroSceneTitle = document.getElementById('hero-scene-title');
+      const heroSceneDesc = document.getElementById('hero-scene-desc');
+      heroSceneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scene = heroScenes[btn.dataset.heroScene];
+          if (!scene || !heroParallax) return;
+          heroParallax.style.backgroundImage = `url('${scene.img}')`;
+          if (heroSceneTitle) heroSceneTitle.textContent = scene.title;
+          if (heroSceneDesc) heroSceneDesc.textContent = scene.desc;
+          heroSceneBtns.forEach((b) => {
+            b.classList.remove('bg-gold', 'text-pine-dark');
+            b.classList.add('bg-white/10', 'text-cream');
+          });
+          btn.classList.remove('bg-white/10', 'text-cream');
+          btn.classList.add('bg-gold', 'text-pine-dark');
+        });
+      });
+
+      // Guest Feedback Form with Interactive Star Rating
+      const starBtns = document.querySelectorAll('.star-btn');
+      const fbRatingInput = document.getElementById('fb-rating');
+      const fbRatingText = document.getElementById('feedback-rating-text');
+      const ratingLabels = ['', 'Needs Improvement', 'Fair', 'Good', 'Very Good', 'Memorable!'];
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.star, 10);
+          fbRatingInput.value = val;
+          fbRatingText.textContent = `${val}/5 — ${ratingLabels[val]}`;
+          starBtns.forEach((s) => {
+            const sVal = parseInt(s.dataset.star, 10);
+            s.classList.toggle('text-gold', sVal <= val);
+            s.classList.toggle('text-gold/35', sVal > val);
+          });
+        });
+      });
+
+      const feedbackForm = document.getElementById('feedback-form');
+      const feedbackError = document.getElementById('feedback-error');
+      const feedbackSuccess = document.getElementById('feedback-success');
+      const feedbackSummary = document.getElementById('feedback-summary');
+
+      if (feedbackForm) {
+        feedbackForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('fb-name').value.trim();
+          const email = document.getElementById('fb-email').value.trim();
+          const message = document.getElementById('fb-message').value.trim();
+          const rating = parseInt(fbRatingInput.value, 10) || 0;
+
+          if (!name || !message) {
+            feedbackError.textContent = 'Please enter your name and feedback message.';
+            feedbackError.classList.remove('hidden');
+            feedbackSuccess.classList.add('hidden');
+            return;
+          }
+
+          feedbackError.classList.add('hidden');
+          feedbackSummary.innerHTML = `
+            <p><strong>Name:</strong> ${name}</p>
+            ${email ? `<p><strong>Email:</strong> ${email}</p>` : ''}
+            <p><strong>Rating:</strong> ${rating > 0 ? `${rating} / 5 (${ratingLabels[rating]})` : 'Not selected'}</p>
+            <p><strong>Message:</strong> ${message}</p>
+          `;
+          feedbackSuccess.classList.remove('hidden');
+          feedbackForm.reset();
+          fbRatingInput.value = '0';
+          fbRatingText.textContent = 'Tap to rate';
+          starBtns.forEach((s) => {
+            s.classList.remove('text-gold');
+            s.classList.add('text-gold/35');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
